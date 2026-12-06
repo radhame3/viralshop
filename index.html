@@ -792,6 +792,26 @@
       });
     })();
     </script>
+  <script>
+  (function(){
+    function targetId(){
+      var h = (location.hash || '').replace('#','');
+      if(!h){ try { h = new URLSearchParams(location.search).get('p') || ''; } catch(e){} }
+      return h;
+    }
+    function go(){
+      var id = targetId(); if(!id) return;
+      var el = document.getElementById(id); if(!el) return;
+      el.scrollIntoView({block:'start'});
+      try {
+        el.style.transition = 'box-shadow 0.6s ease';
+        el.style.boxShadow = '0 0 0 4px #ffd23f, 0 0 24px rgba(255,210,63,0.85)';
+        setTimeout(function(){ el.style.boxShadow = 'none'; }, 2800);
+      } catch(e){}
+    }
+    window.addEventListener('load', function(){ go(); setTimeout(go, 900); setTimeout(go, 2400); });
+  })();
+  </script>
   <script data-goatcounter="https://viralshop.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
